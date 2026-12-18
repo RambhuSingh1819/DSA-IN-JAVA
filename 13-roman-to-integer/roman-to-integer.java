@@ -1,23 +1,28 @@
-class Solution {
+class Solution {   
     public int romanToInt(String s) {
-        int result = 0;
-        for(int i = 0; i < s.length(); i++){
-            int temp = Values(s.charAt(i));
-            if(i < s.length()-1){
-                int next = Values(s.charAt(i+1));
-                if(temp < next) result -= temp;
-                else result += temp;
-            }else result += temp;
+        int n = s.length();
+        if(n == 1) return check(s.charAt(0));
+        int sum = 0;
+        for(int i = 0 ; i < n; i++){
+            int left = check(s.charAt(i));
+            if(i < n-1){
+                int right = check(s.charAt(i+1));
+                if(left < right) sum -= left;
+                else sum += left;
+            }else sum += left;
         }
-    return result;   
+        return sum;
     }
-    public int Values(char c){
-        if(c == 'I') return 1;
-        if(c == 'V') return 5;
-        if(c == 'X') return 10;
-        if(c == 'L') return 50;
-        if(c == 'C') return 100;
-        if(c == 'D') return 500;
-        return 1000;
+    public int check(char ch){
+        return switch(ch){
+            case  'I' ->  1; 
+            case 'V' ->5; 
+            case 'X' -> 10 ;
+            case 'L' -> 50; 
+            case 'C' -> 100; 
+            case 'D' -> 500; 
+            case 'M' -> 1000;
+            default -> 0;
+        };
     }
 }
