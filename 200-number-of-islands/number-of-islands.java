@@ -1,31 +1,27 @@
 class Solution {
-    public int numIslands(char[][] grid) {
-        int n = grid.length;
-        int m = grid[0].length;
+private static final int[][] DIR = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};    public int numIslands(char[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
         int cnt = 0;
-        boolean[][] vis = new boolean[n][m];
-        for(int i = 0; i < n; i++){
-            for(int j = 0; j < m; j++){
-                char ch = grid[i][j];
-                if(!vis[i][j] && ch == '1') {
+        for(int i = 0 ; i < m; i++){
+            for(int j = 0; j < n; j++){
+                if(grid[i][j] == '1'){
                     cnt++;
-                    dfs(i,j,grid,vis);
+                    dfs(i,j,grid,m,n);
                 }
             }
         }
         return cnt;
     }
-    public void dfs(int row, int col,char[][] grid, boolean[][] vis){
-        int n = grid.length;
-        int m = grid[0].length;
-        int[][] dr = {{-1,0},{0,-1},{0,1},{1,0}};
-        vis[row][col] = true;
-        for(int[] dir : dr){
-            int nr = row + dir[0];
-            int nc = col + dir[1];
-            if(nr >= 0 && nr < n && nc >= 0 && nc < m && !vis[nr][nc] && grid[nr][nc] == '1')
-                dfs(nr,nc,grid,vis);
+    public void dfs(int i, int j, char[][] grid, int m , int n){
+        grid[i][j] = 0;
+        for(int[] dir : DIR){
+            int nr = dir[0]+i;
+            int nc = dir[1]+j;
+            if(nr >= 0 && nc >= 0 && nr < m && nc < n && grid[nr][nc] == '1'){
+                dfs(nr,nc,grid,m,n);
+            }
         }
-
+        return;
     }
 }
