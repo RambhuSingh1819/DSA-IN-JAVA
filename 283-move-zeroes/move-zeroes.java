@@ -1,16 +1,21 @@
 class Solution {
     public void moveZeroes(int[] nums) {
+        int n = nums.length;
         int i = 0;
-        int j = 0;
-        while(j < nums.length){
+       
+        int j = i;
+        while(j < n){
             if(nums[j] != 0){
-                int temp = nums[j];
-                nums[j] = nums[i];
-                nums[i] = temp;
+                swap(i,j,nums);
                 i++;
             }
             j++;
         }
         return;
+    }
+    public void swap(int i , int j, int[] nums){
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
     }
 }
