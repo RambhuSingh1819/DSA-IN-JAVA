@@ -10,26 +10,34 @@
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
-        int len = 0;
-        ListNode temp = head;
-        while(temp != null){
-            len++;
-            temp = temp.next;
+        if(head == null || head.next == null) return true;
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast.next != null && fast.next.next != null){
+            fast = fast.next.next;
+            slow = slow.next;
         }
-        temp = null;
+        ListNode temp = slow;
+        slow = slow.next;
+        temp.next = null;
+        //reverse the linkedlist
+        ListNode revLL = reverse(slow);
+        while(head != null && revLL != null){
+            if(head.val != revLL.val) return false;
+            head = head.next;
+            revLL = revLL.next;
+        }
+        return true;   
+    }
+    public ListNode reverse(ListNode head){
+        ListNode prev = null;
         ListNode curr = head;
-        for(int i = 0; i < len/2; i++){
-            ListNode next = curr.next;
-            curr.next = temp;
-            temp = curr;
-            curr = next;
+        while(curr != null){
+            ListNode temp = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = temp;
         }
-        if(len % 2 == 1) curr= curr.next;
-        while(temp != null){
-            if(curr.val != temp.val) return false;
-            curr = curr.next;
-            temp = temp.next;
-        }
-        return true;
+        return prev;
     }
 }
