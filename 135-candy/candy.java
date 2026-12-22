@@ -1,28 +1,20 @@
 class Solution {
     public int candy(int[] ratings) {
         int n = ratings.length;
-        int i = 1;
-        int sum = 1;
-        while(i < n){
-            if(ratings[i] == ratings[i-1]){
-                sum += 1;
-                i++;
-                continue;
+        int[] candy = new int[n];
+        Arrays.fill(candy,1);
+        for(int i = 1; i < n; i++){
+            if(ratings[i] > ratings[i-1]){
+                candy[i] = candy[i-1]+1;
             }
-            int peak = 1;
-            while(i < n && ratings[i] > ratings[i-1]){
-                peak++;
-                sum += peak;
-                i++;
-            }
-            int down = 1;
-            while(i < n && ratings[i] < ratings[i-1]){
-                sum += down;
-                i++;
-                down++;
-            }
-            if(down > peak) sum += (down - peak);
         }
-    return sum;   
+        for(int i = n-2; i >= 0; i--){
+            if(ratings[i] > ratings[i+1]){
+                candy[i] = Math.max(candy[i],candy[i+1]+1);
+            }
+        }
+        int totalCandy = 0;
+        for(int ele : candy) totalCandy += ele;
+        return totalCandy;
     }
 }
