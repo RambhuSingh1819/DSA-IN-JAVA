@@ -1,11 +1,17 @@
 class Solution {
     public long zeroFilledSubarray(int[] nums) {
-        int cnt = 0;
-        long ans = 0;
-        for(int i = 0; i < nums.length; i++){
-            if(nums[i] == 0){ cnt++; ans +=cnt;}
-            else cnt = 0;
+        int n = nums.length;
+        long cnt = 0;
+        int right = 0;
+        while(right < n){
+            while(right < n && nums[right] != 0) right++;
+            if(right == n) return cnt;
+            int left = right;
+            while(right < n && nums[right] == 0){
+                cnt += right - left + 1;
+                right++;
+            }
         }
-        return ans;
+        return cnt;
     }
 }
