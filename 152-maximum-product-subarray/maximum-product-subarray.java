@@ -1,20 +1,18 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int maxPro = nums[0];
-        int minPro = nums[0];
-        int result = nums[0];
-         for(int i = 1; i < nums.length; i++){
-            int ele = nums[i];
+        int posPro = 1;
+        int negPro = 1;
+        int maxPro = Integer.MIN_VALUE;
+        for(int ele : nums){
             if(ele < 0){
-                int temp = maxPro;
-                maxPro = minPro;
-                minPro = temp;
+                int temp = posPro;
+                posPro = negPro;
+                negPro = temp;
             }
-            maxPro = Math.max(ele, maxPro * ele);
-            minPro = Math.min(ele, minPro * ele);
-
-            result = Math.max(result, maxPro);
+            posPro = Math.max(ele,posPro*ele);
+            negPro = Math.min(ele,negPro*ele);
+            maxPro = Math.max(maxPro,posPro);
         }
-        return result;
+        return maxPro;
     }
 }
