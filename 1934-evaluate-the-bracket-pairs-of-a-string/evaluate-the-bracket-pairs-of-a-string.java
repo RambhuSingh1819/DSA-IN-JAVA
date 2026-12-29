@@ -15,11 +15,17 @@ class Solution {
                     j++;
                 }
                 String temp = s.substring(i+1,j);
-               sb.append(map.getOrDefault(temp, "?"));
+                if(map.containsKey(temp)){
+                    sb.append(map.get(temp));
+                }else{
+                    sb.append("?");
+                }
                 i = j+ 1;
             }
-            else {sb.append(ch);
-                 i++;}
+            else {
+                sb.append(ch);
+                i++;
+            }
         }
         return sb.toString();
     }
