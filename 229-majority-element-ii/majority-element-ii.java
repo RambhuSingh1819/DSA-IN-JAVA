@@ -1,40 +1,36 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        int cnt1 = 0, cnt2 = 0;
-        int element1 = Integer.MIN_VALUE, element2 = Integer.MIN_VALUE;
+        int n = nums.length;
+        int cnt1 = 0;
+        int cnt2 = 0;
 
-        // 1st pass: Find potential candidates
-        for (int num : nums) {
-            if (element1 == num) {
-                cnt1++;
-            } else if (element2 == num) {
-                cnt2++;
-            } else if (cnt1 == 0 && num != element2) {
-                element1 = num;
+        int num1 = 0;
+        int num2 = 0;
+
+        for(int ele : nums){
+            if(ele == num1) cnt1++;
+            else if(ele == num2) cnt2++;
+            else if(cnt1 == 0){
+                num1 = ele;
                 cnt1 = 1;
-            } else if (cnt2 == 0 && num != element1) {
-                element2 = num;
+            }else if(cnt2 == 0){
+                num2 = ele;
                 cnt2 = 1;
-            } else {
+            }else{
                 cnt1--;
                 cnt2--;
             }
         }
-
-        // 2nd pass: Verify counts
+        List<Integer> list = new ArrayList<>();
         cnt1 = 0;
         cnt2 = 0;
-        for (int num : nums) {
-            if (num == element1) cnt1++;
-            else if (num == element2) cnt2++;
+        for(int ele : nums){
+            if(ele == num1) cnt1++;
+            else if(ele == num2) cnt2++;
         }
-
-        // Threshold = n/3
-        int threshold = nums.length / 3;
-        List<Integer> result = new ArrayList<>();
-        if (cnt1 > threshold) result.add(element1);
-        if (cnt2 > threshold) result.add(element2);
-
-        return result;
+        if(cnt1 > n/3) list.add(num1);
+        if(cnt2 > n/3) list.add(num2);
+        return list;
+        
     }
 }
